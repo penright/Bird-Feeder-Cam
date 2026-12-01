@@ -1,0 +1,18 @@
+services:
+  whosatmyfeeder:
+    image: ghcr.io/jellman86/yetanother-whosatmyfeeder:latest
+    container_name: whosatmyfeeder
+    restart: unless-stopped
+    ports:
+      - "7766:7766"
+    environment:
+      - TZ=${TZ}
+      - FRIGATE_URL=${FRIGATE_URL}
+      - MQTT_HOST=${MQTT_HOST}
+      - MQTT_PORT=${MQTT_PORT:-1883}
+      - MQTT_USER=${MQTT_USER}
+      - MQTT_PASSWORD=${MQTT_PASSWORD}
+      - CAMERA_NAME=${CAMERA_NAME:-bird_feeder}
+    volumes:
+      - ./data:/data
+      - ./config:/config

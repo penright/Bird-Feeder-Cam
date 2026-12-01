@@ -1,0 +1,18 @@
+# Environment & secrets
+.env
+*.env
+secrets.yaml
+*.local.yml
+*.local.yaml
+
+# Slicer / temporary print outputs (keep source CAD & STLs tracked)
+*.gcode
+*.bgcode
+*.3mf.bak
+
+# OS / Editor / Python
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.vscode/
